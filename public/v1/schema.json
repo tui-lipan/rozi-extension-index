@@ -67,6 +67,11 @@
         "services": { "type": "integer", "minimum": 0 },
         "agents": { "type": "integer", "minimum": 0 },
         "sidebar_tabs": { "type": "integer", "minimum": 0 },
+        "context_menus": {
+          "description": "Present only when the manifest declares any.",
+          "type": "integer",
+          "minimum": 1
+        },
         "navigation_targets": { "type": "integer", "minimum": 0 },
         "suggested_keybindings": { "type": "integer", "minimum": 0 }
       }

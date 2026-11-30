@@ -84,6 +84,14 @@ class BuildIndexTests(unittest.TestCase):
         self.assertEqual(document["extensions"][0]["navigation_targets"], 1)
         self.assertEqual(document["extensions"][0]["suggested_keybindings"], 1)
 
+    def test_counts_context_menus_only_when_there_are_any(self):
+        menus = '\n[[context_menus]]\nname = "agents"\nlabel = "Agents"\n'
+        when = datetime(2026, 9, 21, tzinfo=timezone.utc)
+        document, _ = build_index.build(FakeClient(MANIFEST + menus), when)
+        self.assertEqual(document["extensions"][0]["context_menus"], 1)
+        plain, _ = build_index.build(FakeClient(MANIFEST), when)
+        self.assertNotIn("context_menus", plain["extensions"][0])
+
     def test_lists_screenshots_that_are_files_at_the_indexed_commit(self):
         manifest = MANIFEST.replace('api = 1\n', 'api = 1\nscreenshots = ["docs/picker.png"]\n')
         client = FakeClient(manifest, files={"docs/picker.png": {"type": "file", "size": 1024}})

@@ -261,6 +261,10 @@ def catalog_entry(
     # know, and they cannot install an extension whose manifest lists screenshots anyway.
     if screenshot_paths:
         entry["screenshots"] = screenshot_paths
+    # Only when there are any, for the same reason.
+    context_menus = contribution_count(manifest, "context_menus")
+    if context_menus:
+        entry["context_menus"] = context_menus
     return entry
 
 
